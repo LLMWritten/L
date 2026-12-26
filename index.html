@@ -2,108 +2,103 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>LLMW Administration</title>
 <style>
-:root{color-scheme:dark;--t:#f5f5f7;--m:#8e8e93;--l:#ffffff1f}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:920px;margin:auto;padding:16px 14px 80px}
-.g{background:#0e0e0e;border:1px solid #262626;border-radius:24px;padding:18px}
-h1{font-size:clamp(28px,8vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:800}
-h2{font-size:22px;letter-spacing:-.02em;margin:16px 0 6px;overflow-wrap:anywhere}
-p{color:var(--m);margin-top:6px}
+:root{color-scheme:dark;--bg:#0d0d0d;--p:#161616;--l:#303030;--t:#e6e6e6;--m:#919191}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+header{background:#010101;border-bottom:1px solid var(--l);padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+header span{color:var(--m);font-weight:400}
+main{max-width:980px;margin:auto;padding:16px 12px 70px}
+h1{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+p{color:var(--m)}
+button,input{font:inherit;color:var(--t);background:#212121;border:1px solid #3a3a3a;border-radius:6px;padding:7px 12px}
+button{cursor:pointer;font-weight:500}button:active{background:#333}
+:focus-visible{outline:2px solid #aaa}
+input{width:100%;background:#010101}
+.p{background:#e6e6e6;color:#000;border-color:#e6e6e6}.p:active{background:#bbb}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sp{flex:1}
-button,input,textarea{font:inherit;color:var(--t);border:1px solid var(--l);background:#1a1a1a;border-radius:18px;padding:12px 16px;outline:none}
-button{cursor:pointer;font-weight:600;touch-action:manipulation}
-button:active{background:#333}
+.box{border:1px solid var(--l);border-radius:6px;overflow:hidden;margin:12px 0}
+.bh{background:var(--p);border-bottom:1px solid var(--l);padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:14px 12px;overflow-wrap:anywhere}
+.item:last-child{border:0}.item b{display:block;font-size:16px;text-decoration:underline}.item small{color:var(--m);font-weight:400}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--l);margin-top:12px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;white-space:nowrap}
+.tabs .on{border-bottom-color:#fff}
+.code{display:flex;height:58vh;background:#010101;font:12px/20px ui-monospace,Menlo,Consolas,monospace}
+.code pre{font:inherit;color:#666;text-align:right;padding:8px;overflow:hidden;border-right:1px solid var(--l);min-width:44px}
+textarea{flex:1;min-width:0;font:inherit;color:var(--t);background:none;border:0;outline:0;resize:none;padding:8px;white-space:pre}
+.big{padding:32px 16px;text-align:center}
+#toast{position:fixed;left:12px;right:12px;bottom:12px;background:#222;border:1px solid #444;border-radius:6px;padding:10px 14px;display:none;z-index:9}
+dialog{margin:auto;width:min(420px,92vw);background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:16px}
+dialog::backdrop{background:#000c}
 [inert]{opacity:.5}
-:focus-visible{border-color:#fff}
-.p{background:#333;border-color:#ffffff45}
-.d{color:#b9b9be}
-input{width:100%}
-textarea{width:100%;height:52vh;border-radius:22px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre;tab-size:2;background:#050505}
-.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.list button{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;overflow-wrap:anywhere;padding:16px;border-radius:26px}
-.list button>*{grid-column:2}
-.list button>svg{grid-column:1;grid-row:1/4;width:52px;height:52px;padding:13px;margin:0;border-radius:16px;background:#2c2c2e;border:1px solid var(--l)}
-.list small{color:var(--m);font-weight:400}
-.row:has(#save),.row:has(#ren2),.row:has(#new){display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.row:has(#new) .sp{display:none}
-.row:has([data-f]){flex-wrap:nowrap;overflow-x:auto}
-[data-f],#add{white-space:nowrap;border-radius:99px}
-.on{background:#48484a;border-color:#ffffff66}
-svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:none;z-index:9;width:max-content;max-width:90%;padding:12px 20px}
-dialog{margin:auto;width:min(420px,92vw);color:var(--t);background:#121212}
-dialog::backdrop{background:#000b}
-#deny{max-width:420px;margin:18vh auto 0;text-align:center;display:grid;gap:14px;justify-items:center;padding:36px 24px}
-#lock svg{width:84px;height:84px;padding:22px;margin:0;border-radius:28px;background:#1c1c1e;border:1px solid var(--l)}
 </style>
 </head>
 <body>
+<header>LLMW Administration<span id="who"></span></header>
 <main id="app"></main>
-<div id="toast" class="g" role="status"></div>
-<dialog id="dlg" class="g"></dialog>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
 <script>
-// En GitHub Pages toma tu usuario del enlace (usuario.github.io)
-const OWNER = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
-// Palabra secreta para conectar la primera vez: tupagina.com/#entrar
 const KEY = "entrar";
+const OWNER = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+const EDIT_MAX = 500000, UP_MAX = 10 * 1024 * 1024;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const get = k => { try { return localStorage.getItem(k) } catch { return null } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} };
-let token = get("llmw_token"), user = get("llmw_user"), gists = [], g, file, timer;
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " KB";
+let token = get("llmw_token"), user = get("llmw_user"), gists = [], g, file, timer, pending;
 
-function toast(m) {
+function toast(m, stay) {
   const t = $("#toast"); t.textContent = m; t.style.display = "block";
-  clearTimeout(timer); timer = setTimeout(() => t.style.display = "none", 3500);
+  clearTimeout(timer); if (!stay) timer = setTimeout(() => t.style.display = "none", 4000);
 }
-async function api(path, method = "GET", body) {
-  const r = await fetch("https://api.github.com" + path, {
-    method, cache: "no-store",
-    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
-    body: body && JSON.stringify(body)
+function api(path, method = "GET", body, progress) {
+  return new Promise((ok, fail) => {
+    const x = new XMLHttpRequest();
+    x.open(method, "https://api.github.com" + path);
+    x.setRequestHeader("Authorization", "Bearer " + token);
+    x.setRequestHeader("Accept", "application/vnd.github+json");
+    if (progress) x.upload.onprogress = e => e.lengthComputable && progress(Math.round(e.loaded / e.total * 100));
+    x.onload = () => {
+      if (x.status >= 200 && x.status < 300) return ok(x.responseText ? JSON.parse(x.responseText) : null);
+      fail(Error(x.status === 401 ? "Token inválido o vencido." : `GitHub respondió ${x.status}`));
+    };
+    x.onerror = () => fail(Error("Falló la conexión. Revisa tu internet e inténtalo otra vez."));
+    x.send(body ? JSON.stringify(body) : null);
   });
-  if (!r.ok) throw Error(r.status === 401 ? "Token inválido o vencido. Cámbialo en Token." : `GitHub respondió ${r.status}`);
-  return r.status === 204 ? null : r.json();
 }
-let pending;
-function flush() { if (pending) { set(...pending); pending = null } }
-function saveSpot() {
-  const ed = $("#ed");
-  if (ed && g) set("llmw_spot", JSON.stringify([g.id, file, ed.scrollTop, ed.selectionStart]));
-}
-onpagehide = () => { flush(); saveSpot() };
-document.addEventListener("visibilitychange", () => { if (document.hidden) onpagehide() });
 const run = fn => async (...a) => { try { await fn(...a) } catch (e) { toast(e.message) } };
+function flush() { if (pending) { set(...pending); pending = null } }
+function spot() { const e = $("#ed"); if (e && g) set("llmw_spot", JSON.stringify([g.id, file, e.scrollTop, e.selectionStart])) }
+onpagehide = () => { flush(); spot() };
+document.addEventListener("visibilitychange", () => { if (document.hidden) onpagehide() });
 
-// Ventana propia para preguntar o confirmar
 function ask(title, value, type = "text") {
   return new Promise(done => {
-    const d = $("#dlg"), input = value !== undefined;
-    d.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2>${input ? `<input type="${type}" autocomplete="off">` : ""}
-      <div class="row"><span class="sp"></span><button value="no">Cancelar</button><button class="p" value="ok">Aceptar</button></div></form>`;
+    const d = $("#dlg"), has = value !== undefined;
+    d.innerHTML = `<form><h1>${esc(title)}</h1><div class="row">${has ? `<input type="${type}" autocomplete="off">` : ""}</div><div class="row"><span class="sp"></span><button type="button">Cancelar</button><button class="p">Aceptar</button></div></form>`;
     const i = d.querySelector("input"); if (i) i.value = value;
-    d.querySelector("form").onsubmit = e => { e.preventDefault(); d.close(e.submitter?.value || "ok") };
-    d.returnValue = "";
-    d.onclose = () => done(d.returnValue === "ok" ? (i ? i.value.trim() : true) : null);
+    let out = null;
+    d.querySelector("[type=button]").onclick = () => d.close();
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); out = i ? i.value.trim() : true; d.close() };
+    d.onclose = () => done(out);
     d.showModal();
   });
 }
-
-function deny() {
-  $("#app").innerHTML = `<div id="deny" class="g"><div id="lock"></div><h1>Access Denied</h1><p>You do not have permission to access this page.</p></div>`;
+function screen(title, text, button) {
+  $("#who").textContent = "";
+  $("#app").innerHTML = `<div class="box big"><h1>${title}</h1><p>${esc(text)}</p>${button ? `<div class="row" style="justify-content:center"><button class="p" id="go">${button}</button></div>` : ""}</div>`;
 }
-function connect() {
-  $("#app").innerHTML = `<div id="deny" class="g"><div id="lock"></div><h1>LLMW Administration</h1><p>Conecta tu token una sola vez.</p><button class="p" id="chg">Conectar token</button></div>`;
-  $("#chg").onclick = login;
-}
+const deny = () => screen("Access Denied", "You do not have permission to access this page.");
+const connect = () => { screen("Iniciar sesión", "Conecta tu token una sola vez.", "Conectar token"); $("#go").onclick = login };
 const login = run(async () => {
-  const v = await ask("Pega tu token de GitHub (permiso gist)", "", "password");
+  const v = await ask("Token de GitHub (permiso gist)", "", "password");
   if (!v) return;
   const old = token; token = v;
   try {
@@ -115,140 +110,125 @@ const login = run(async () => {
 });
 
 async function home() {
-  flush(); saveSpot(); g = null; set("llmw_spot", null);
+  flush(); g = null; set("llmw_spot", null);
   const all = [];
   for (let p = 1; ; p++) {
     const page = await api(`/gists?per_page=100&page=${p}`);
     all.push(...page); if (page.length < 100) break;
   }
-  gists = all;
-  $("#app").innerHTML = `<div class="g"><h1>LLMW Administration</h1><p>${esc(user)}, tienes ${all.length} gists</p>
-    <div class="row"><button class="p" id="new">Nuevo gist</button><button id="ref">Recargar</button><span class="sp"></span><button id="tok">Token</button></div>
-    <input id="q" placeholder="Buscar por nombre o archivo"></div><div class="row"></div><div class="list" id="l"></div>`;
-  $("#new").onclick = create; $("#ref").onclick = run(home); $("#tok").onclick = tokenMenu;
-  $("#q").oninput = draw; draw();
+  gists = all; $("#who").textContent = user;
+  $("#app").innerHTML = `<div class="row"><h1>Tus gists (${all.length})</h1><span class="sp"></span><button id="tok">Token</button><button class="p" id="new">Nuevo gist</button></div>
+    <input id="q" placeholder="Buscar un gist..."><div class="box" id="l"></div>`;
+  $("#new").onclick = create; $("#tok").onclick = tokenMenu; $("#q").oninput = draw; draw();
 }
 function draw() {
   const q = $("#q").value.toLowerCase();
-  const found = gists.filter(x => (x.description + " " + Object.keys(x.files).join(" ")).toLowerCase().includes(q));
-  $("#l").innerHTML = found.map(x => `<button class="g" data-id="${x.id}"><b>${esc(x.description || Object.keys(x.files)[0])}</b>
-    <small>${x.public ? "Público" : "Secreto"}, ${Object.keys(x.files).length} archivo(s)</small>
-    <small>Editado ${new Date(x.updated_at).toLocaleString("es")}</small></button>`).join("") || "<p>No hay gists aquí. Crea uno con Nuevo gist.</p>";
+  $("#l").innerHTML = gists.filter(x => (x.description + " " + Object.keys(x.files).join(" ")).toLowerCase().includes(q))
+    .map(x => `<button class="item" data-id="${x.id}"><b>${esc(x.description || Object.keys(x.files)[0])}</b><small>${x.public ? "Público" : "Secreto"}, ${Object.keys(x.files).length} archivo(s), editado ${new Date(x.updated_at).toLocaleDateString("es")}</small></button>`).join("") || `<p class="big">No hay gists.</p>`;
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = run(() => open_(b.dataset.id)));
 }
 const create = run(async () => {
   const name = await ask("Nombre del gist", ""); if (!name) return;
   const f = await ask("Nombre del archivo", "script.lua"); if (!f) return;
   const n = await api("/gists", "POST", { description: name, public: false, files: { [f]: { content: "-- " + name + "\n" } } });
-  await open_(n.id);
+  await open_(n.id, f, n);
 });
 
 async function open_(id, name, data, known) {
-  flush(); saveSpot();
+  flush(); spot();
   g = data || await api("/gists/" + id);
   const names = Object.keys(g.files);
   file = names.includes(name) ? name : names[0];
-  const f = g.files[file];
-  let text = known ?? (f.truncated ? await (await fetch(f.raw_url)).text() : f.content);
-  const key = `llmw_draft_${id}_${file}`, draft = get(key), restored = draft != null && draft !== text;
-  $("#app").innerHTML = `<div class="g"><div class="row"><button id="back">Volver</button><span class="sp"></span><button id="ren">Renombrar gist</button><button id="del" class="d">Borrar gist</button></div>
-    <h2>${esc(g.description || file)}</h2>
-    <div class="row">${names.map(n => `<button data-f="${esc(n)}" class="${n === file ? "on" : ""}">${esc(n)}</button>`).join("")}<button id="add">+ Archivo</button></div>
-    <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-    <div class="row"><button class="p" id="save">Guardar en GitHub</button><button id="up">Subir archivo</button><button id="raw">Copiar link raw</button></div>
-    <div class="row"><button id="ren2">Renombrar archivo</button><button id="down">Descargar</button><button id="drop" class="d">Borrar archivo</button>${restored ? '<button id="undo">Descartar borrador</button>' : ""}</div>
-    <input type="file" id="in" hidden></div>`;
-  const ed = $("#ed"); ed.value = restored ? draft : text;
-  if (restored) toast("Recuperé tu borrador sin guardar");
-  let wait;
-  ed.oninput = () => { clearTimeout(wait); pending = [key, ed.value]; wait = setTimeout(flush, 800) };
-  const spot = JSON.parse(get("llmw_spot") || "[]");
-  if (spot[0] === id && spot[1] === file) { ed.setSelectionRange(spot[3], spot[3]); ed.scrollTop = spot[2] }
-  set("llmw_spot", JSON.stringify([id, file, ed.scrollTop, ed.selectionStart]));
-  const patch = async (body, next = file) => open_(id, next, await api("/gists/" + id, "PATCH", body));
+  const f = g.files[file], big = f.size > EDIT_MAX;
+  const raw = `https://gist.githubusercontent.com/${g.owner.login}/${id}/raw/${encodeURIComponent(file)}`;
+  const full = async () => known ?? (f.truncated ? (await fetch(f.raw_url)).text() : f.content);
+  const text = big ? "" : await full();
+  const key = `llmw_draft_${id}_${file}`, draft = big ? null : get(key), restored = draft != null && draft !== text;
+  $("#who").textContent = user;
+  $("#app").innerHTML = `<div class="row"><button id="back">Volver</button><h1>${esc(g.description || file)}</h1><span class="sp"></span><button id="ren">Renombrar</button><button id="del">Borrar gist</button></div>
+    <div class="tabs">${names.map(n => `<button data-f="${esc(n)}" class="${n === file ? "on" : ""}">${esc(n)}</button>`).join("")}<button id="add">Añadir archivo</button></div>
+    <div class="box"><div class="bh"><span>${kb(f.size)}</span><span class="sp"></span><button id="raw">Copiar raw</button><button id="down">Descargar</button><button id="ren2">Renombrar</button><button id="drop">Borrar</button></div>
+    ${big ? `<div class="big"><p>Archivo grande: no se muestra para que tu celular no se trabe. Puedes descargarlo o reemplazarlo.</p></div>` : `<div class="code"><pre id="nums"></pre><textarea id="ed" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>`}</div>
+    <div class="row">${restored ? `<button id="undo">Descartar borrador</button>` : ""}<span class="sp"></span><button id="up">Subir archivo</button>${big ? "" : `<button class="p" id="save">Guardar cambios</button>`}</div><input type="file" id="in" hidden>`;
+
   const write = async (n, content) => {
     if (!content.trim()) throw Error("GitHub no permite archivos vacíos.");
-    const app = $("#app"); app.inert = true; toast("Subiendo...");
+    const app = $("#app"); app.inert = true; toast("Subiendo...", true);
     try {
-      const data = await api("/gists/" + id, "PATCH", { files: { [n]: { content } } });
-      pending = null; set(`llmw_draft_${id}_${n}`, null); $("#ed").value = content;
-      await open_(id, n, data, content); toast("Guardado en GitHub");
+      const res = await api("/gists/" + id, "PATCH", { files: { [n]: { content } } }, p => toast(p < 100 ? `Subiendo ${p}%` : "Procesando en GitHub...", true));
+      pending = null; set(`llmw_draft_${id}_${n}`, null);
+      await open_(id, n, res, content); toast("Guardado");
     } finally { app.inert = false }
   };
+  const patch = async (body, next = file) => open_(id, next, await api("/gists/" + id, "PATCH", body));
+  const taken = n => { if (g.files[n]) throw Error("Ya existe un archivo con ese nombre.") };
+
+  const ed = $("#ed");
+  if (ed) {
+    ed.value = restored ? draft : text;
+    let lines = 0, wait;
+    const nums = () => { const n = ed.value.split("\n").length; if (n !== lines) { lines = n; $("#nums").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n") } };
+    nums();
+    ed.onscroll = () => $("#nums").scrollTop = ed.scrollTop;
+    ed.oninput = () => { nums(); pending = [key, ed.value]; clearTimeout(wait); wait = setTimeout(flush, 800) };
+    const s = JSON.parse(get("llmw_spot") || "[]");
+    if (s[0] === id && s[1] === file) { ed.setSelectionRange(s[3], s[3]); ed.scrollTop = s[2] }
+    $("#save").onclick = run(() => write(file, ed.value));
+    ed.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); $("#save").click() } };
+  }
+  set("llmw_spot", JSON.stringify([id, file, ed?.scrollTop || 0, ed?.selectionStart || 0]));
+  if (restored) { toast("Recuperé tu borrador sin guardar"); $("#undo").onclick = run(async () => { pending = null; set(key, null); ed.value = text; await open_(id, file, g, text) }) }
+
   $("#back").onclick = run(home);
-  $("#save").onclick = run(() => write(file, ed.value));
-  ed.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); $("#save").click() } };
   document.querySelectorAll("[data-f]").forEach(b => b.onclick = run(() => open_(id, b.dataset.f)));
-  $("#ren").onclick = run(async () => { const v = await ask("Nuevo nombre del gist", g.description || ""); if (v) await patch({ description: v }) });
+  $("#ren").onclick = run(async () => { const v = await ask("Nombre del gist", g.description || ""); if (v) await patch({ description: v }) });
   $("#ren2").onclick = run(async () => {
-    const v = await ask("Nuevo nombre del archivo", file); if (!v || v === file) return;
-    if (g.files[v]) throw Error("Ya existe un archivo con ese nombre.");
+    const v = await ask("Nombre del archivo", file); if (!v || v === file) return;
+    taken(v); flush(); set(`llmw_draft_${id}_${v}`, get(key)); set(key, null);
     await patch({ files: { [file]: { filename: v } } }, v);
-    set(`llmw_draft_${id}_${v}`, get(key)); set(key, null); await open_(id, v);
   });
-  $("#add").onclick = run(async () => {
-    const v = await ask("Nombre del archivo nuevo", ""); if (!v) return;
-    if (g.files[v]) throw Error("Ya existe un archivo con ese nombre.");
-    await write(v, "-- " + v + "\n");
-  });
+  $("#add").onclick = run(async () => { const v = await ask("Nombre del archivo nuevo", ""); if (!v) return; taken(v); await write(v, "-- " + v + "\n") });
   $("#up").onclick = () => $("#in").click();
   $("#in").onchange = run(async e => {
-    const up = e.target.files[0]; e.target.value = ""; if (!up) return;
-    const where = await ask("Guardar como (si usas un nombre existente, se reemplaza)", file);
-    if (where) await write(where, await up.text());
+    const u = e.target.files[0]; e.target.value = ""; if (!u) return;
+    if (u.size > UP_MAX) throw Error(`Pesa ${kb(u.size)}. El máximo aquí es 10 MB.`);
+    const n = await ask("Guardar como (mismo nombre = reemplazar)", file); if (!n) return;
+    const content = await u.text();
+    if (content.includes("\0")) throw Error("Gist solo guarda archivos de texto.");
+    await write(n, content);
   });
-  $("#raw").onclick = run(async () => {
-    await navigator.clipboard.writeText(`https://gist.githubusercontent.com/${g.owner.login}/${id}/raw/${encodeURIComponent(file)}`);
-    toast("Link raw copiado");
+  $("#raw").onclick = run(async () => { await navigator.clipboard.writeText(raw); toast("Link raw copiado") });
+  $("#down").onclick = run(async () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ed ? ed.value : await full()])); a.download = file; a.click();
   });
-  $("#down").onclick = () => {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ed.value])); a.download = file; a.click();
-  };
   $("#drop").onclick = run(async () => {
     if (names.length < 2) throw Error("Es el único archivo. Usa Borrar gist.");
-    if (await ask(`¿Borrar ${file}?`)) { set(key, null); await patch({ files: { [file]: null } }, "") }
+    if (await ask(`¿Borrar ${file}?`)) { pending = null; set(key, null); await patch({ files: { [file]: null } }, "") }
   });
-  $("#del").onclick = run(async () => {
-    if (await ask("¿Borrar este gist para siempre?")) { await api("/gists/" + id, "DELETE"); await home() }
-  });
-  if (restored) $("#undo").onclick = run(async () => { set(key, null); await open_(id, file) });
+  $("#del").onclick = run(async () => { if (await ask("¿Borrar este gist para siempre?")) { await api("/gists/" + id, "DELETE"); await home() } });
 }
 
 function tokenMenu() {
   const d = $("#dlg");
   d.onclose = null;
-  d.innerHTML = `<h2>Tu token</h2><p>Conectado como ${esc(user)}. Termina en ${esc(token.slice(-4))}.</p>
-    <div class="row"><button class="p" id="chg">Cambiar</button><button class="d" id="rm">Eliminar y bloquear</button><button id="x">Cerrar</button></div>`;
+  d.innerHTML = `<h1>Tu token</h1><p>${esc(user)}, termina en ${esc(token.slice(-4))}</p><div class="row"><button id="chg">Cambiar</button><button id="rm">Eliminar</button><span class="sp"></span><button id="x">Cerrar</button></div>`;
   $("#x").onclick = () => d.close();
   $("#chg").onclick = () => { d.close(); setTimeout(login, 50) };
   $("#rm").onclick = () => { d.close(); token = user = null; set("llmw_token", null); set("llmw_user", null); deny() };
   d.showModal();
 }
 
-const P = {
-  plus: "M12 5v14M5 12h14", reload: "M20 12a8 8 0 1 1-3-6.200M20 4v5h-5",
-  key: "M14 10a5 5 0 1 1-1-3M13 12l8 8M17 16l2-2", back: "M15 5l-7 7 7 7",
-  edit: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
-  save: "M5 12l5 5 9-11", up: "M12 16V4M7 9l5-5 5 5M4 20h16", down: "M12 4v12M7 11l5 5 5-5M4 20h16",
-  link: "M9 15l6-6M8 11l-3 3a4 4 0 0 0 5 5l3-3M16 13l3-3a4 4 0 0 0-5-5l-3 3",
-  file: "M6 3h8l4 4v14H6zM14 3v4h4", lock: "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",
-  close: "M6 6l12 12M18 6L6 18", code: "M8 7l-5 5 5 5M16 7l5 5-5 5"
-};
-const IDS = { new: "plus", add: "plus", ref: "reload", undo: "reload", tok: "key", chg: "key", back: "back", ren: "edit", ren2: "edit", del: "trash", drop: "trash", rm: "trash", save: "save", up: "up", down: "down", raw: "link", lock: "lock", x: "close" };
-function icons() {
-  const add = (el, n) => { if (el && !el.querySelector("svg")) el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`) };
-  for (const id in IDS) add(document.getElementById(id), IDS[id]);
-  document.querySelectorAll("[data-f]").forEach(e => add(e, "file"));
-  document.querySelectorAll("[data-id]").forEach(e => add(e, "code"));
+function start() {
+  if (!token) return location.hash === "#" + KEY ? connect() : deny();
+  const last = JSON.parse(get("llmw_spot") || "null");
+  (last ? open_(last[0], last[1]).catch(home) : home()).catch(e => {
+    screen("No pude cargar tus gists", e.message, "Reintentar");
+    $("#go").onclick = start;
+  });
 }
-new MutationObserver(icons).observe(document.body, { childList: true, subtree: true });
-
-
-const last = JSON.parse(get("llmw_spot") || "null");
-if (token) (last ? open_(last[0], last[1]).catch(home) : home()).catch(e => { toast(e.message); $("#app").innerHTML = `<div class="g"><h2>No pude cargar tus gists</h2><p>${esc(e.message)}</p><div class="row"><button class="p" onclick="location.reload()">Reintentar</button><button onclick="login()">Cambiar token</button></div></div>` });
-else if (location.hash === "#" + KEY) connect();
-else deny();
-onhashchange = () => { if (!token && location.hash === "#" + KEY) connect() };
+onhashchange = () => { if (!token) start() };
+start();
 </script>
 </body>
 </html>
