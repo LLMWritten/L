@@ -10,46 +10,49 @@
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes turn{to{--a:360deg}}
 @keyframes drift{to{transform:translate3d(-12%,-9%,0)}}
-:root{color-scheme:dark;--p:#10142ab8;--l:#2c3566;--t:#eef2ff;--m:#97a3c9;--ring:#14148c,#0096ff,#782878,#22d37e,#14148c}
+:root{color-scheme:dark;--p:#0a0a1266;--l:#24243a;--t:#e4e4ee;--m:#8c8ca6;--ring:#26263a,#14148c 35%,#782878 60%,#26263a 85%,#26263a}
 *{box-sizing:border-box;margin:0}
-body{background:#070914;color:var(--t);font:500 14px/1.5 Jura,system-ui,sans-serif;min-height:100vh}
+body{background:#06060c;color:var(--t);font:500 14px/1.5 Jura,system-ui,sans-serif;min-height:100vh}
 body::before,body::after{content:"";position:fixed;top:0;left:0;width:130vw;height:130vh;z-index:-1;animation:drift 30s ease-in-out infinite alternate}
-body::before{background:radial-gradient(circle at 20% 25%,#1917a477,transparent 42%),radial-gradient(circle at 75% 70%,#78287866,transparent 40%),radial-gradient(circle at 70% 15%,#00556466,transparent 35%)}
-body::after{background-image:radial-gradient(#fff9 1px,transparent 1.5px),radial-gradient(#0096ff99 1px,transparent 1.5px);background-size:90px 110px,140px 170px;animation-duration:45s}
+body::before{background:radial-gradient(circle at 20% 25%,#14148c38,transparent 45%),radial-gradient(circle at 75% 70%,#78287828,transparent 42%)}
+body::after{background-image:radial-gradient(#fff4 1px,transparent 1.5px),radial-gradient(#8888bb44 1px,transparent 1.5px);background-size:90px 110px,140px 170px;animation-duration:45s}
 video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.45}
-header,.box,.item,dialog,#toast,button.p{border:1px solid transparent;background:linear-gradient(var(--bg,#10142ae0),var(--bg,#10142ae0)) padding-box,conic-gradient(from var(--a),var(--ring)) border-box;animation:turn 10s steps(150) infinite}
-header{padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;border-width:0 0 1px}
+header,.box,.item,button.p{position:relative;border:0;background:var(--bg,#0a0a1266)}
+dialog,#toast{border:0;background:#0b0b14f2}
+header::before,.box::before,.item::before,button.p::before,dialog::before,#toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--a),var(--ring));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 12s steps(180) infinite}
+header{padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;}
 header span{color:var(--m)}
 main{max-width:980px;margin:auto;padding:16px 12px 70px}
 h1{font-size:21px;overflow-wrap:anywhere}p{color:var(--m)}
-button,input{font:700 13px Jura,system-ui,sans-serif;color:var(--t);background:#19176499;border:1px solid var(--l);border-radius:4px;padding:10px 13px}
+button,input{font:700 13px Jura,system-ui,sans-serif;color:var(--t);background:#1a1a3a66;border:1px solid var(--l);border-radius:4px;padding:10px 13px}
 button{cursor:pointer}button:active{filter:brightness(1.6)}
-:focus-visible{outline:2px solid #0096ff}
+:focus-visible{outline:2px solid #6a6ac0}
 input{width:100%}
-button.p{--bg:#003296}
+button.p{--bg:#14144a99}
 svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sp{flex:1}
-.box{--bg:#0b0f22e6;border-radius:8px;overflow:hidden;margin:12px 0}
+.box{--bg:#0a0a1280;border-radius:8px;overflow:hidden;margin:12px 0}
 .bh{border-bottom:1px solid var(--l);padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .item{display:block;width:100%;text-align:left;border-radius:8px;padding:14px;margin:14px 0;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 230px}
-.item>span{display:block}.item b{color:#4cb4ff;font-size:16px}.item small{color:var(--m)}
-.pill{display:inline-block;border:1px solid var(--l);border-radius:3px;padding:0 7px;margin-left:8px;font-size:11px;color:#22d37e}
+.item>span{display:block}.item b{color:#aab4ff;font-size:16px}.item small{color:var(--m)}
+.pill{display:inline-block;border:1px solid var(--l);border-radius:3px;padding:0 7px;margin-left:8px;font-size:11px;color:var(--m)}
 .prev{margin-top:10px;background:#05071299;border:1px solid var(--l);border-radius:4px;padding:8px 0;overflow:hidden;font:400 12px/19px ui-monospace,Menlo,monospace;white-space:pre}
 .prev i{display:inline-block;width:32px;margin-right:12px;text-align:right;font-style:normal;color:#5b668f}
-.k{color:#ff7b8a}.s{color:#8fd4ff}.f{color:#d2a8ff}.c{color:#7b86ad}
-.me{display:flex;gap:14px;align-items:center}.me img{width:68px;height:68px;border-radius:8px;border:1px solid #0096ff}
+.k{color:#c98ac9}.s{color:#93b4d8}.f{color:#aab4ff}.c{color:#6c6c88}
+.me{display:flex;gap:14px;align-items:center}.me img{width:68px;height:68px;border-radius:8px;border:1px solid var(--l)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px}.tabs button{white-space:nowrap}
-.tabs .on{background:#0032c8;border-color:#0096ff}
+.tabs .on{background:#1c1c55;border-color:#4a4aa0}
 .code{display:flex;height:58vh;font:12px/20px ui-monospace,Menlo,monospace}
 .code pre{font:inherit;color:#5b668f;text-align:right;padding:8px;overflow:hidden;border-right:1px solid var(--l);min-width:44px}
 textarea{flex:1;min-width:0;font:inherit;color:var(--t);background:none;border:0;outline:0;resize:none;padding:8px;white-space:pre}
 .big{padding:32px 16px;text-align:center}
-.no{--ring:#3b0010,#ff2d55,#ff8a00,#782878,#3b0010;--bg:#1c0712ee;margin-top:16vh}
-.no h1{font-size:34px;color:#ff4d6d}.no svg{width:64px;height:64px;color:#ff8a00;margin:0 0 12px}
+.no{--ring:#2a1520,#8c1e3c,#782878,#2a1520;--bg:#12080ecc;margin-top:16vh}
+.no h1{font-size:34px;color:#e0667f}.no svg{width:64px;height:64px;color:#b0566c;margin:0 0 12px}
 #toast{position:fixed;left:12px;right:12px;bottom:12px;border-radius:6px;padding:10px 14px;display:none;z-index:9}
 dialog{margin:auto;width:min(420px,92vw);color:var(--t);border-radius:8px;padding:16px}
 dialog::backdrop{background:#000b}
+.ls{display:inline-block;margin-top:8px;border:1px solid var(--l);border-radius:4px;padding:5px 10px;font-size:12px}
 [inert]{opacity:.5}
 body:has(textarea:focus)::before,body:has(textarea:focus)::after,body:has(textarea:focus) *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important}}
@@ -91,6 +94,8 @@ function api(path, method = "GET", body, progress) {
     x.send(body ? JSON.stringify(body) : null);
   });
 }
+const rawUrl = (owner, id, name) => `https://gist.githubusercontent.com/${owner}/${id}/raw/${encodeURIComponent(name)}`;
+const copyLoad = async url => { await navigator.clipboard.writeText(`loadstring(game:HttpGet("${url}"))()`); toast("Loadstring copiado") };
 const run = fn => async (...a) => { try { await fn(...a) } catch (e) { toast(e.message) } };
 function flush() { if (pending) { set(...pending); pending = null } }
 function spot() { const e = $("#ed"); if (e && g) set("llmw_spot", JSON.stringify([g.id, file, e.scrollTop, e.selectionStart])) }
@@ -168,9 +173,11 @@ function draw() {
     const names = Object.keys(x.files), f = x.files[names[0]];
     return `<button class="item" data-id="${x.id}"><span><b>${esc(x.description || names[0])}</b><span class="pill">${x.public ? "Público" : "Secreto"}</span></span>
       <span><small>${esc(names[0])}, ${kb(f.size)}${names.length > 1 ? `, ${names.length} archivos` : ""}, editado ${new Date(x.updated_at).toLocaleDateString("es")}</small></span>
+      <span><span class="ls" data-ls="${esc(rawUrl(x.owner.login, x.id, names[0]))}">Copiar loadstring</span></span>
       ${f.size < 200000 ? `<span class="prev" data-raw="${esc(f.raw_url)}">  Cargando...</span>` : ""}</button>`;
   }).join("") || `<p class="big">No hay gists.</p>`;
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = run(() => open_(b.dataset.id)));
+  document.querySelectorAll("[data-ls]").forEach(el => el.onclick = run(e => { e.stopPropagation(); return copyLoad(el.dataset.ls) }));
   document.querySelectorAll("[data-raw]").forEach(el => watcher.observe(el));
 }
 const create = run(async () => {
@@ -193,7 +200,7 @@ async function open_(id, name, data, known, force) {
   $("#who").textContent = user;
   $("#app").innerHTML = `<div class="row"><button id="back">Volver</button><h1>${esc(g.description || file)}</h1><span class="sp"></span><button id="ren">Renombrar gist</button><button id="del">Borrar gist</button></div>
     <div class="tabs">${names.map(n => `<button data-f="${esc(n)}" class="${n === file ? "on" : ""}">${esc(n)}</button>`).join("")}<button id="add">Nuevo archivo</button></div>
-    <div class="box"><div class="bh"><span>${kb(f.size)}</span><span class="sp"></span><button id="raw">Copiar enlace</button><button id="down">Descargar</button><button id="ren2">Renombrar archivo</button><button id="drop">Borrar archivo</button></div>
+    <div class="box"><div class="bh"><span>${kb(f.size)}</span><span class="sp"></span><button class="p" id="ls">Copiar loadstring</button><button id="raw">Copiar enlace</button><button id="down">Descargar</button><button id="ren2">Renombrar archivo</button><button id="drop">Borrar archivo</button></div>
     ${big ? `<div class="big"><p>Archivo grande. Editarlo puede poner lento tu celular.</p>${f.size <= UP_MAX ? `<div class="row" style="justify-content:center"><button id="edit">Editar archivo</button></div>` : ""}</div>` : `<div class="code"><pre id="nums"></pre><textarea id="ed" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>`}</div>
     <div class="row">${restored ? `<button id="undo">Descartar borrador</button>` : ""}<span class="sp"></span><button id="more">Subir archivo</button><button class="p" id="up">Subir nueva actualización</button>${big ? "" : `<button class="p" id="save">Guardar cambios</button>`}</div><input type="file" id="in" hidden>`;
   if ($("#edit")) $("#edit").onclick = run(() => open_(id, file, g, known, true));
@@ -250,6 +257,7 @@ async function open_(id, name, data, known, force) {
     else if (!await ask(`¿Reemplazar ${file} con ${u.name}?`)) return;
     await write(n, content);
   });
+  $("#ls").onclick = run(() => copyLoad(raw));
   $("#raw").onclick = run(async () => { await navigator.clipboard.writeText(raw); toast("Link raw copiado") });
   $("#down").onclick = run(async () => {
     const a = document.createElement("a");
@@ -273,12 +281,13 @@ function tokenMenu() {
 }
 
 const UP = "M12 16V4M7 9l5-5 5 5M4 20h16", PLUS = "M12 5v14M5 12h14", PEN = "M4 20l4-1L19 8l-3-3L5 16z", BIN = "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13";
-const ICONS = { new: PLUS, add: PLUS, more: PLUS, up: UP, edit: PEN, ren: PEN, ren2: PEN, del: BIN, drop: BIN, rm: BIN, save: "M5 12l5 5 9-11", raw: "M9 15l6-6M8 11l-3 3a4 4 0 0 0 5 5l3-3M16 13l3-3a4 4 0 0 0-5-5l-3 3", down: "M12 4v12M7 11l5 5 5-5M4 20h16", back: "M15 5l-7 7 7 7", tok: "M13 9a5 5 0 1 1-2-2l9 9v4h-4v-3h-3", chg: "M20 12a8 8 0 1 1-3-6M20 4v5h-5", go: "M5 12h14M13 6l6 6-6 6" };
+const ICONS = { ls: "M8 7l-5 5 5 5M16 7l5 5-5 5", new: PLUS, add: PLUS, more: PLUS, up: UP, edit: PEN, ren: PEN, ren2: PEN, del: BIN, drop: BIN, rm: BIN, save: "M5 12l5 5 9-11", raw: "M9 15l6-6M8 11l-3 3a4 4 0 0 0 5 5l3-3M16 13l3-3a4 4 0 0 0-5-5l-3 3", down: "M12 4v12M7 11l5 5 5-5M4 20h16", back: "M15 5l-7 7 7 7", tok: "M13 9a5 5 0 1 1-2-2l9 9v4h-4v-3h-3", chg: "M20 12a8 8 0 1 1-3-6M20 4v5h-5", go: "M5 12h14M13 6l6 6-6 6" };
 const FILE = "M6 3h8l4 4v14H6zM14 3v4h4";
 function icons() {
   const add = (el, d) => { if (el && !el.querySelector(":scope > svg")) el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`) };
   for (const id in ICONS) add(document.getElementById(id), ICONS[id]);
   document.querySelectorAll("[data-f], .item b").forEach(e => add(e, FILE));
+  document.querySelectorAll("[data-ls]").forEach(e => add(e, ICONS.ls));
 }
 new MutationObserver(icons).observe(document.body, { childList: true, subtree: true });
 function start() {
