@@ -9,22 +9,22 @@
 :root{color-scheme:dark;--t:#f5f5f7;--m:#8e8e93;--l:#ffffff1f}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-canvas{position:fixed;inset:0;z-index:-1}
 main{max-width:920px;margin:auto;padding:16px 14px 80px}
-.g{background:linear-gradient(160deg,#ffffff17,#ffffff05 45%,#ffffff0d);border:1px solid var(--l);border-radius:30px;backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 1px 1px #ffffff45,inset 0 -1px 1px #ffffff14,0 20px 50px #000c;padding:20px}
+.g{background:#0e0e0e;border:1px solid #262626;border-radius:24px;padding:18px}
 h1{font-size:clamp(28px,8vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:800}
 h2{font-size:22px;letter-spacing:-.02em;margin:16px 0 6px;overflow-wrap:anywhere}
 p{color:var(--m);margin-top:6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sp{flex:1}
-button,input,textarea{font:inherit;color:var(--t);border:1px solid var(--l);background:#1c1c1ecc;border-radius:18px;padding:12px 16px;outline:none}
-button{cursor:pointer;font-weight:600;box-shadow:inset 0 1px #ffffff1f;transition:transform .15s,background .15s}
-button:hover{background:#2c2c2e}button:active{transform:scale(.95)}
+button,input,textarea{font:inherit;color:var(--t);border:1px solid var(--l);background:#1a1a1a;border-radius:18px;padding:12px 16px;outline:none}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}
+button:active{background:#333}
+[inert]{opacity:.5}
 :focus-visible{border-color:#fff}
-.p{background:linear-gradient(#4a4a4e,#2c2c2e);border-color:#ffffff45}
+.p{background:#333;border-color:#ffffff45}
 .d{color:#b9b9be}
 input{width:100%}
-textarea{width:100%;height:52vh;border-radius:22px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre;tab-size:2;background:#050505e6}
+textarea{width:100%;height:52vh;border-radius:22px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre;tab-size:2;background:#050505}
 .list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .list button{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;overflow-wrap:anywhere;padding:16px;border-radius:26px}
 .list button>*{grid-column:2}
@@ -37,14 +37,13 @@ textarea{width:100%;height:52vh;border-radius:22px;padding:16px;font:13px/1.6 ui
 .on{background:#48484a;border-color:#ffffff66}
 svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:none;z-index:9;width:max-content;max-width:90%;padding:12px 20px}
-dialog{margin:auto;width:min(420px,92vw);color:var(--t);background:#161618f2}
-dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+dialog{margin:auto;width:min(420px,92vw);color:var(--t);background:#121212}
+dialog::backdrop{background:#000b}
 #deny{max-width:420px;margin:18vh auto 0;text-align:center;display:grid;gap:14px;justify-items:center;padding:36px 24px}
 #lock svg{width:84px;height:84px;padding:22px;margin:0;border-radius:28px;background:#1c1c1e;border:1px solid var(--l)}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
 <main id="app"></main>
 <div id="toast" class="g" role="status"></div>
 <dialog id="dlg" class="g"></dialog>
@@ -72,6 +71,14 @@ async function api(path, method = "GET", body) {
   if (!r.ok) throw Error(r.status === 401 ? "Token inválido o vencido. Cámbialo en Token." : `GitHub respondió ${r.status}`);
   return r.status === 204 ? null : r.json();
 }
+let pending;
+function flush() { if (pending) { set(...pending); pending = null } }
+function saveSpot() {
+  const ed = $("#ed");
+  if (ed && g) set("llmw_spot", JSON.stringify([g.id, file, ed.scrollTop, ed.selectionStart]));
+}
+onpagehide = () => { flush(); saveSpot() };
+document.addEventListener("visibilitychange", () => { if (document.hidden) onpagehide() });
 const run = fn => async (...a) => { try { await fn(...a) } catch (e) { toast(e.message) } };
 
 // Ventana propia para preguntar o confirmar
@@ -108,7 +115,7 @@ const login = run(async () => {
 });
 
 async function home() {
-  g = null;
+  flush(); saveSpot(); g = null; set("llmw_spot", null);
   const all = [];
   for (let p = 1; ; p++) {
     const page = await api(`/gists?per_page=100&page=${p}`);
@@ -136,12 +143,13 @@ const create = run(async () => {
   await open_(n.id);
 });
 
-async function open_(id, name) {
-  g = await api("/gists/" + id);
+async function open_(id, name, data, known) {
+  flush(); saveSpot();
+  g = data || await api("/gists/" + id);
   const names = Object.keys(g.files);
   file = names.includes(name) ? name : names[0];
   const f = g.files[file];
-  let text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content;
+  let text = known ?? (f.truncated ? await (await fetch(f.raw_url)).text() : f.content);
   const key = `llmw_draft_${id}_${file}`, draft = get(key), restored = draft != null && draft !== text;
   $("#app").innerHTML = `<div class="g"><div class="row"><button id="back">Volver</button><span class="sp"></span><button id="ren">Renombrar gist</button><button id="del" class="d">Borrar gist</button></div>
     <h2>${esc(g.description || file)}</h2>
@@ -152,12 +160,20 @@ async function open_(id, name) {
     <input type="file" id="in" hidden></div>`;
   const ed = $("#ed"); ed.value = restored ? draft : text;
   if (restored) toast("Recuperé tu borrador sin guardar");
-  ed.oninput = () => set(key, ed.value);
-  const patch = async (body, next = file) => { await api("/gists/" + id, "PATCH", body); await open_(id, next) };
+  let wait;
+  ed.oninput = () => { clearTimeout(wait); pending = [key, ed.value]; wait = setTimeout(flush, 800) };
+  const spot = JSON.parse(get("llmw_spot") || "[]");
+  if (spot[0] === id && spot[1] === file) { ed.setSelectionRange(spot[3], spot[3]); ed.scrollTop = spot[2] }
+  set("llmw_spot", JSON.stringify([id, file, ed.scrollTop, ed.selectionStart]));
+  const patch = async (body, next = file) => open_(id, next, await api("/gists/" + id, "PATCH", body));
   const write = async (n, content) => {
     if (!content.trim()) throw Error("GitHub no permite archivos vacíos.");
-    await api("/gists/" + id, "PATCH", { files: { [n]: { content } } });
-    set(`llmw_draft_${id}_${n}`, null); toast("Guardado en GitHub"); await open_(id, n);
+    const app = $("#app"); app.inert = true; toast("Subiendo...");
+    try {
+      const data = await api("/gists/" + id, "PATCH", { files: { [n]: { content } } });
+      pending = null; set(`llmw_draft_${id}_${n}`, null); $("#ed").value = content;
+      await open_(id, n, data, content); toast("Guardado en GitHub");
+    } finally { app.inert = false }
   };
   $("#back").onclick = run(home);
   $("#save").onclick = run(() => write(file, ed.value));
@@ -209,7 +225,6 @@ function tokenMenu() {
   d.showModal();
 }
 
-// Iconos
 const P = {
   plus: "M12 5v14M5 12h14", reload: "M20 12a8 8 0 1 1-3-6.200M20 4v5h-5",
   key: "M14 10a5 5 0 1 1-1-3M13 12l8 8M17 16l2-2", back: "M15 5l-7 7 7 7",
@@ -228,33 +243,9 @@ function icons() {
 }
 new MutationObserver(icons).observe(document.body, { childList: true, subtree: true });
 
-// Fondo de partículas
-const c = $("#c"), x = c.getContext("2d");
-let stars = [];
-function size() {
-  c.width = innerWidth; c.height = innerHeight;
-  stars = Array.from({ length: Math.min(170, innerWidth / 5) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.6 + .3, s: Math.random() * .25 + .05 }));
-}
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function paint() {
-  x.clearRect(0, 0, c.width, c.height);
-  for (const [px, py, col] of [[.15, .2, "#2a2a2a55"], [.85, .75, "#1c1c1c66"]]) {
-    const n = x.createRadialGradient(px * c.width, py * c.height, 0, px * c.width, py * c.height, c.width * .7);
-    n.addColorStop(0, col); n.addColorStop(1, "transparent"); x.fillStyle = n; x.fillRect(0, 0, c.width, c.height);
-  }
-  x.strokeStyle = "#ffffff14";
-  stars.forEach((p, i) => { for (const q of stars.slice(i + 1)) if (Math.hypot(p.x - q.x, p.y - q.y) < 75) { x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() } });
-  x.fillStyle = "#bdbdbd";
-  for (const s of stars) {
-    s.y = (s.y + s.s) % c.height;
-    x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
-  }
-  if (!still) requestAnimationFrame(paint);
-}
-size(); paint();
-onresize = () => { size(); if (still) paint() };
 
-if (token) home().catch(e => { toast(e.message); $("#app").innerHTML = `<div class="g"><h2>No pude cargar tus gists</h2><p>${esc(e.message)}</p><div class="row"><button class="p" onclick="location.reload()">Reintentar</button><button onclick="login()">Cambiar token</button></div></div>` });
+const last = JSON.parse(get("llmw_spot") || "null");
+if (token) (last ? open_(last[0], last[1]).catch(home) : home()).catch(e => { toast(e.message); $("#app").innerHTML = `<div class="g"><h2>No pude cargar tus gists</h2><p>${esc(e.message)}</p><div class="row"><button class="p" onclick="location.reload()">Reintentar</button><button onclick="login()">Cambiar token</button></div></div>` });
 else if (location.hash === "#" + KEY) connect();
 else deny();
 onhashchange = () => { if (!token && location.hash === "#" + KEY) connect() };
