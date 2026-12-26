@@ -6,33 +6,38 @@
 <meta name="robots" content="noindex,nofollow">
 <title>LLMW Administration</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0d0d;--p:#161616;--l:#303030;--t:#e6e6e6;--m:#919191}
+:root{color-scheme:dark;--bg:#212830;--p:#262c36;--l:#3d444d;--t:#d1d7e0;--m:#9198a1}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--t);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-header{background:#010101;border-bottom:1px solid var(--l);padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+header{background:#151b23;border-bottom:1px solid var(--l);padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 header span{color:var(--m);font-weight:400}
 main{max-width:980px;margin:auto;padding:16px 12px 70px}
 h1{font-size:20px;font-weight:600;overflow-wrap:anywhere}
 p{color:var(--m)}
-button,input{font:inherit;color:var(--t);background:#212121;border:1px solid #3a3a3a;border-radius:6px;padding:7px 12px}
-button{cursor:pointer;font-weight:500}button:active{background:#333}
-:focus-visible{outline:2px solid #aaa}
-input{width:100%;background:#010101}
-.p{background:#e6e6e6;color:#000;border-color:#e6e6e6}.p:active{background:#bbb}
+button,input{font:inherit;color:var(--t);background:#2a313c;border:1px solid var(--l);border-radius:8px;padding:7px 12px}
+button{cursor:pointer;font-weight:500}button:active{background:#373e47}
+:focus-visible{outline:2px solid #478be6}
+input{width:100%;background:#151b23}
+.p{background:#347d39;color:#fff;border-color:#46954a}.p:active{background:#2f6f37}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sp{flex:1}
-.box{border:1px solid var(--l);border-radius:6px;overflow:hidden;margin:12px 0}
+.box{border:1px solid var(--l);border-radius:10px;overflow:hidden;margin:12px 0}
 .bh{background:var(--p);border-bottom:1px solid var(--l);padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:14px 12px;overflow-wrap:anywhere}
-.item:last-child{border:0}.item b{display:block;font-size:16px;text-decoration:underline}.item small{color:var(--m);font-weight:400}
+.item{display:block;width:100%;text-align:left;background:var(--p);border-radius:14px;padding:14px;margin:14px 0;overflow-wrap:anywhere}
+.item>span{display:block}.item b{color:#478be6;font-size:16px}.item small{color:var(--m);font-weight:400}
+.pill{display:inline-block;border:1px solid var(--l);border-radius:99px;padding:0 8px;margin-left:8px;font-size:12px;color:var(--m)}
+.prev{margin-top:10px;background:var(--bg);border:1px solid var(--l);border-radius:8px;padding:8px 0;overflow:hidden;font:12px/19px ui-monospace,Menlo,Consolas,monospace;font-weight:400;white-space:pre}
+.prev i{display:inline-block;width:34px;margin-right:12px;text-align:right;font-style:normal;color:#656c76}
+.k{color:#f47067}.s{color:#96d0ff}.f{color:#dcbdfb}.c{color:#768390}
+.me{display:flex;gap:14px;align-items:center}.me img{width:72px;height:72px;border-radius:50%;border:1px solid var(--l)}
 .tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--l);margin-top:12px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;white-space:nowrap}
-.tabs .on{border-bottom-color:#fff}
-.code{display:flex;height:58vh;background:#010101;font:12px/20px ui-monospace,Menlo,Consolas,monospace}
+.tabs .on{border-bottom-color:#ec775c}
+.code{display:flex;height:58vh;background:#1c2128;font:12px/20px ui-monospace,Menlo,Consolas,monospace}
 .code pre{font:inherit;color:#666;text-align:right;padding:8px;overflow:hidden;border-right:1px solid var(--l);min-width:44px}
 textarea{flex:1;min-width:0;font:inherit;color:var(--t);background:none;border:0;outline:0;resize:none;padding:8px;white-space:pre}
 .big{padding:32px 16px;text-align:center}
-#toast{position:fixed;left:12px;right:12px;bottom:12px;background:#222;border:1px solid #444;border-radius:6px;padding:10px 14px;display:none;z-index:9}
+#toast{position:fixed;left:12px;right:12px;bottom:12px;background:#2a313c;border:1px solid var(--l);border-radius:10px;padding:10px 14px;display:none;z-index:9}
 dialog{margin:auto;width:min(420px,92vw);background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:16px}
 dialog::backdrop{background:#000c}
 [inert]{opacity:.5}
@@ -117,15 +122,43 @@ async function home() {
     all.push(...page); if (page.length < 100) break;
   }
   gists = all; $("#who").textContent = user;
-  $("#app").innerHTML = `<div class="row"><h1>Tus gists (${all.length})</h1><span class="sp"></span><button id="tok">Token</button><button class="p" id="new">Nuevo gist</button></div>
-    <input id="q" placeholder="Buscar un gist..."><div class="box" id="l"></div>`;
+  $("#app").innerHTML = `<div class="me"><img src="https://github.com/${esc(user)}.png?size=160" alt=""><div><h1>${esc(user)}</h1><p>${all.length} gists</p></div></div>
+    <div class="row"><span class="sp"></span><button id="tok">Token</button><button class="p" id="new">Nuevo gist</button></div>
+    <input id="q" placeholder="Buscar un gist..."><div id="l"></div>`;
   $("#new").onclick = create; $("#tok").onclick = tokenMenu; $("#q").oninput = draw; draw();
 }
+const seen = new Map();
+const TOKENS = /(--.*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(local|function|end|if|then|else|elseif|for|while|do|return|and|or|not|in|nil|true|false)\b|(\w+)(?=\()/g;
+function paint(line) {
+  let out = "", at = 0;
+  for (const m of line.matchAll(TOKENS)) {
+    const kind = m[1] ? "c" : m[2] ? "s" : m[3] ? "k" : "f";
+    out += esc(line.slice(at, m.index)) + `<span class="${kind}">${esc(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return out + esc(line.slice(at));
+}
+const code = text => text.split("\n").slice(0, 7).map((l, i) => `<i>${i + 1}</i>${paint(l.slice(0, 120))}`).join("\n");
+const watcher = new IntersectionObserver(list => list.forEach(async e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; watcher.unobserve(el);
+  const url = el.dataset.raw;
+  try {
+    if (!seen.has(url)) seen.set(url, code(await (await fetch(url)).text()));
+    el.innerHTML = seen.get(url);
+  } catch { el.textContent = "  Sin vista previa" }
+}), { rootMargin: "200px" });
 function draw() {
   const q = $("#q").value.toLowerCase();
-  $("#l").innerHTML = gists.filter(x => (x.description + " " + Object.keys(x.files).join(" ")).toLowerCase().includes(q))
-    .map(x => `<button class="item" data-id="${x.id}"><b>${esc(x.description || Object.keys(x.files)[0])}</b><small>${x.public ? "Público" : "Secreto"}, ${Object.keys(x.files).length} archivo(s), editado ${new Date(x.updated_at).toLocaleDateString("es")}</small></button>`).join("") || `<p class="big">No hay gists.</p>`;
+  watcher.disconnect();
+  $("#l").innerHTML = gists.filter(x => (x.description + " " + Object.keys(x.files).join(" ")).toLowerCase().includes(q)).map(x => {
+    const names = Object.keys(x.files), f = x.files[names[0]];
+    return `<button class="item" data-id="${x.id}"><span><b>${esc(x.description || names[0])}</b><span class="pill">${x.public ? "Público" : "Secreto"}</span></span>
+      <span><small>${esc(names[0])}, ${kb(f.size)}${names.length > 1 ? `, ${names.length} archivos` : ""}, editado ${new Date(x.updated_at).toLocaleDateString("es")}</small></span>
+      ${f.size < 200000 ? `<span class="prev" data-raw="${esc(f.raw_url)}">  Cargando...</span>` : ""}</button>`;
+  }).join("") || `<p class="big">No hay gists.</p>`;
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = run(() => open_(b.dataset.id)));
+  document.querySelectorAll("[data-raw]").forEach(el => watcher.observe(el));
 }
 const create = run(async () => {
   const name = await ask("Nombre del gist", ""); if (!name) return;
