@@ -6,36 +6,41 @@
 <meta name="robots" content="noindex,nofollow">
 <title>LLMW Administration</title>
 <style>
-:root{color-scheme:dark;--t:#eee;--m:#8b8b8b;--a:#bbb;--r:#eee}
-*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--t:#f5f5f7;--m:#8e8e93;--l:#ffffff1f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 canvas{position:fixed;inset:0;z-index:-1}
-main{max-width:980px;margin:auto;padding:18px}
-.g{background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:1px solid #ffffff26;border-radius:26px;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px #ffffff40,0 12px 40px #0009;padding:16px}
-h1{font-size:clamp(24px,7vw,40px);letter-spacing:-.03em;color:#fff}
-h2{font-size:18px;margin-bottom:10px;overflow-wrap:anywhere}
-p{color:var(--m)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+main{max-width:920px;margin:auto;padding:16px 14px 80px}
+.g{background:linear-gradient(160deg,#ffffff17,#ffffff05 45%,#ffffff0d);border:1px solid var(--l);border-radius:30px;backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 1px 1px #ffffff45,inset 0 -1px 1px #ffffff14,0 20px 50px #000c;padding:20px}
+h1{font-size:clamp(28px,8vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:800}
+h2{font-size:22px;letter-spacing:-.02em;margin:16px 0 6px;overflow-wrap:anywhere}
+p{color:var(--m);margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sp{flex:1}
-button,input,textarea{font:inherit;color:var(--t);border:1px solid #ffffff26;background:#ffffff12;border-radius:999px;padding:10px 16px;outline:none}
-button{cursor:pointer;transition:transform .15s,background .15s}
-button:hover{background:#ffffff24}button:active{transform:scale(.95)}
-:focus-visible{border-color:var(--a)}
-.p{background:#383838;font-weight:700}.p:hover{background:#484848}
-.d{color:var(--r)}
+button,input,textarea{font:inherit;color:var(--t);border:1px solid var(--l);background:#1c1c1ecc;border-radius:18px;padding:12px 16px;outline:none}
+button{cursor:pointer;font-weight:600;box-shadow:inset 0 1px #ffffff1f;transition:transform .15s,background .15s}
+button:hover{background:#2c2c2e}button:active{transform:scale(.95)}
+:focus-visible{border-color:#fff}
+.p{background:linear-gradient(#4a4a4e,#2c2c2e);border-color:#ffffff45}
+.d{color:#b9b9be}
 input{width:100%}
-textarea{width:100%;height:55vh;border-radius:18px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre;tab-size:2;background:#000a}
-.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.list button{border-radius:24px;text-align:left;overflow-wrap:anywhere}
-.list small{display:block;color:var(--m)}
-.on{border-color:#aaa;background:#333}
+textarea{width:100%;height:52vh;border-radius:22px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre;tab-size:2;background:#050505e6}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.list button{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;overflow-wrap:anywhere;padding:16px;border-radius:26px}
+.list button>*{grid-column:2}
+.list button>svg{grid-column:1;grid-row:1/4;width:52px;height:52px;padding:13px;margin:0;border-radius:16px;background:#2c2c2e;border:1px solid var(--l)}
+.list small{color:var(--m);font-weight:400}
+.row:has(#save),.row:has(#ren2),.row:has(#new){display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.row:has(#new) .sp{display:none}
+.row:has([data-f]){flex-wrap:nowrap;overflow-x:auto}
+[data-f],#add{white-space:nowrap;border-radius:99px}
+.on{background:#48484a;border-color:#ffffff66}
 svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#lock svg{width:64px;height:64px;margin:0}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:none;z-index:9;max-width:90%}
-dialog{margin:auto;width:min(420px,92vw);color:var(--t);background:#141414f2}
-dialog::backdrop{background:#000a}
-#deny{min-height:80vh;display:grid;place-content:center;text-align:center;gap:12px}
-#lock{font-size:64px;user-select:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:none;z-index:9;width:max-content;max-width:90%;padding:12px 20px}
+dialog{margin:auto;width:min(420px,92vw);color:var(--t);background:#161618f2}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+#deny{max-width:420px;margin:18vh auto 0;text-align:center;display:grid;gap:14px;justify-items:center;padding:36px 24px}
+#lock svg{width:84px;height:84px;padding:22px;margin:0;border-radius:28px;background:#1c1c1e;border:1px solid var(--l)}
 </style>
 </head>
 <body>
@@ -44,8 +49,8 @@ dialog::backdrop{background:#000a}
 <div id="toast" class="g" role="status"></div>
 <dialog id="dlg" class="g"></dialog>
 <script>
-// Pon aquí tu usuario de GitHub para que SOLO acepte tu token
-const OWNER = "";
+// En GitHub Pages toma tu usuario del enlace (usuario.github.io)
+const OWNER = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
 // Palabra secreta para conectar la primera vez: tupagina.com/#entrar
 const KEY = "entrar";
 const $ = s => document.querySelector(s);
@@ -237,6 +242,8 @@ function paint() {
     const n = x.createRadialGradient(px * c.width, py * c.height, 0, px * c.width, py * c.height, c.width * .7);
     n.addColorStop(0, col); n.addColorStop(1, "transparent"); x.fillStyle = n; x.fillRect(0, 0, c.width, c.height);
   }
+  x.strokeStyle = "#ffffff14";
+  stars.forEach((p, i) => { for (const q of stars.slice(i + 1)) if (Math.hypot(p.x - q.x, p.y - q.y) < 75) { x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() } });
   x.fillStyle = "#bdbdbd";
   for (const s of stars) {
     s.y = (s.y + s.s) % c.height;
